@@ -59,6 +59,8 @@ The live test uses the full approximately 218-second recording, not a cropped or
 
 Displayed lyric lines use their first and last word timestamps rather than Whisper's segment windows, which can otherwise hide words that extend beyond a segment boundary.
 
+Whisper can emit zero-length or overlapping word timestamps. Transcription orders words across lines and gives each one at least 10 ms, taken from the gap before the word when there is one, so the exported `.lyrics.json` passes the same validation as supplied lyrics.
+
 The `live_youtube` marker is excluded from normal pytest runs. Run it explicitly with `pytest tests/live -m live_youtube`. To choose where local reports and the bounded preview are saved:
 
 ```bash

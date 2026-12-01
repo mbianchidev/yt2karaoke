@@ -13,6 +13,9 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Optional
 
+# Whisper can emit zero-length words; give them one ASS karaoke tick (10 ms).
+MIN_WORD_DURATION = 0.01
+
 
 @dataclass
 class LyricLine:
@@ -147,17 +150,20 @@ def transcribe(
 def _parse_whisper_result(result: dict) -> list[LyricLine]:
     """Convert a raw Whisper result dict into :class:`LyricLine` objects."""
     lines: list[LyricLine] = []
+    # Keep words ordered with positive durations, across lines, so exports pass load_lyrics().
+    cursor = 0.0
 
     for segment in result.get("segments", []):
         words: list[LyricWord] = []
         for w in segment.get("words", []):
-            words.append(
-                LyricWord(
-                    word=w.get("word", "").strip(),
-                    start=float(w.get("start", 0.0)),
-                    end=float(w.get("end", 0.0)),
-                )
-            )
+            start = max(float(w.get("start", 0.0)), cursor)
+            end = max(float(w.get("end", 0.0)), start)
+            if end - start < MIN_WORD_DURATION:
+                # Take the time from the preceding gap first so later words keep their timing.
+                start = max(cursor, end - MIN_WORD_DURATION)
+                end = max(end, start + MIN_WORD_DURATION)
+            words.append(LyricWord(word=w.get("word", "").strip(), start=start, end=end))
+            cursor = end
         # Whisper's segment window can exclude its final word timestamp.
         start = min(word.start for word in words) if words else float(segment.get("start", 0.0))
         end = max(word.end for word in words) if words else float(segment.get("end", 0.0))

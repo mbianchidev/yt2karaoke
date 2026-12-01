@@ -104,7 +104,7 @@ Settings chosen before adding a song are saved for that song. Video background c
 
 ## Timed lyrics format
 
-A `.json` file contains a non-empty array of lyric lines. Times are in seconds, finite and non-negative. Lines must be ordered and non-overlapping; words must be ordered, inside their line, and match its text. The pipeline also checks that supplied lyrics do not end after the audio.
+A `.json` file contains a non-empty array of lyric lines. Times are in seconds, finite and non-negative. Lines must be ordered and non-overlapping; words must be ordered, last longer than zero seconds, stay inside their line, and match its text. The pipeline also checks that supplied lyrics do not end after the audio.
 
 This example contains original test text:
 
