@@ -129,6 +129,16 @@ def finish_song(page):
     }""")
 
 
+def click_and_wait_for_close(page, control):
+    # The handler closes the page, which can beat Playwright's click acknowledgement on slow runners.
+    with page.expect_event("close"):
+        try:
+            control.click()
+        except playwright.Error:
+            if not page.is_closed():
+                raise
+
+
 def expect_theme(page, theme):
     backgrounds = {"light": "#f5f5fa", "dark": "#171722"}
     playwright.expect(page.locator("html")).to_have_attribute("data-theme", theme)
@@ -566,7 +576,7 @@ def test_stage_window_mirrors_video_and_seeks_without_duplicate_audio(browser_pa
     stage_page.wait_for_function("document.querySelector('#stage-video').paused")
     page.locator("#main-video").evaluate("video => { video.currentTime = 1; }")
     stage_page.wait_for_function("Math.abs(document.querySelector('#stage-video').currentTime - 1) <= 0.12")
-    stage_page.get_by_role("button", name="Close stage", exact=True).click()
+    click_and_wait_for_close(stage_page, stage_page.get_by_role("button", name="Close stage", exact=True))
     playwright.expect(page.get_by_role("button", name="Open stage window", exact=True)).to_be_visible()
     assert not errors
 
