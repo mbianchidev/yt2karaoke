@@ -110,8 +110,8 @@ def test_zero_length_words_export_lyrics_that_load_again(tmp_path):
     }])
     words = _round_trip(result, tmp_path)[0].words
     assert [word.word for word in words] == ["Original", "test", "lyrics"]
-    assert [(word.start, word.end) for word in words] == pytest.approx([
-        (1.0 - MIN_WORD_DURATION, 1.0), (1.0, 1.0 + MIN_WORD_DURATION), (2.0, 2.5),
+    assert [time for word in words for time in (word.start, word.end)] == pytest.approx([
+        1.0 - MIN_WORD_DURATION, 1.0, 1.0, 1.0 + MIN_WORD_DURATION, 2.0, 2.5,
     ])
 
 
