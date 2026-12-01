@@ -5,12 +5,15 @@ from __future__ import annotations
 import pytest
 
 from yt2karaoke.transcriber import (
+    MIN_WORD_DURATION,
     LyricLine,
     LyricWord,
     _parse_whisper_result,
     _ass_timestamp,
+    lines_to_json,
     lines_to_lrc,
     lines_to_ass,
+    load_lyrics,
 )
 
 
@@ -88,6 +91,53 @@ def test_segment_silence_does_not_extend_word_timed_line():
     }])
     line = _parse_whisper_result(result)[0]
     assert (line.start, line.end) == (10.0, 11.0)
+
+
+def _round_trip(result, tmp_path):
+    path = tmp_path / "lyrics.json"
+    path.write_text(lines_to_json(_parse_whisper_result(result)), encoding="utf-8")
+    return load_lyrics(path)
+
+
+def test_zero_length_words_export_lyrics_that_load_again(tmp_path):
+    result = _make_whisper_result([{
+        "text": "Original test lyrics", "start": 0.0, "end": 3.0,
+        "words": [
+            {"word": "Original", "start": 1.0, "end": 1.0},
+            {"word": "test", "start": 1.0, "end": 1.0},
+            {"word": "lyrics", "start": 2.0, "end": 2.5},
+        ],
+    }])
+    words = _round_trip(result, tmp_path)[0].words
+    assert [word.word for word in words] == ["Original", "test", "lyrics"]
+    assert [(word.start, word.end) for word in words] == pytest.approx([
+        (1.0 - MIN_WORD_DURATION, 1.0), (1.0, 1.0 + MIN_WORD_DURATION), (2.0, 2.5),
+    ])
+
+
+def test_zero_length_word_uses_the_preceding_gap_instead_of_delaying_its_end(tmp_path):
+    result = _make_whisper_result([{
+        "text": "Original test", "start": 0.0, "end": 2.0,
+        "words": [
+            {"word": "Original", "start": 0.5, "end": 1.0},
+            {"word": "test", "start": 1.5, "end": 1.5},
+        ],
+    }])
+    word = _round_trip(result, tmp_path)[0].words[1]
+    assert word.end == 1.5
+    assert word.end - word.start == pytest.approx(MIN_WORD_DURATION)
+
+
+def test_zero_length_word_at_a_line_end_keeps_the_next_line_in_order(tmp_path):
+    result = _make_whisper_result([
+        {"text": "Original", "start": 0.0, "end": 1.0,
+         "words": [{"word": "Original", "start": 1.0, "end": 1.0}]},
+        {"text": "test", "start": 1.0, "end": 2.0,
+         "words": [{"word": "test", "start": 1.0, "end": 1.6}]},
+    ])
+    first, second = _round_trip(result, tmp_path)
+    assert first.end <= second.start
+    assert second.end == 1.6
 
 
 def test_renderer_keeps_the_word_after_the_raw_segment_end(monkeypatch):
