@@ -76,7 +76,19 @@ jobs:
             -c "import yt2karaoke; from yt2karaoke.player.app import create_app; assert 'site-packages' in yt2karaoke.__file__"
 
       - name: Test the complete YouTube song and 10% vocal guide
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
+          if [ -n "$YT_COOKIES" ]; then
+            cookies_file="$RUNNER_TEMP/youtube-cookies/cookies.txt"
+            mkdir -m 700 -p "$(dirname "$cookies_file")"
+            (umask 077 && printf '%s\n' "$YT_COOKIES" > "$cookies_file")
+            export YT2KARAOKE_COOKIES_FILE="$cookies_file"
+            trap 'rm -rf "$RUNNER_TEMP/youtube-cookies"' EXIT
+            echo "Using YouTube cookies from the YT_COOKIES secret."
+          else
+            echo "::warning::YT_COOKIES secret is not set; YouTube may block this runner."
+          fi
           python -m pytest tests/live -m live_youtube \
             --basetemp="$RUNNER_TEMP/youtube-e2e-work" \
             --junitxml="$YT2KARAOKE_ARTIFACT_DIR/live.xml"
