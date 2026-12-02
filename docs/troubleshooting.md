@@ -27,7 +27,9 @@ works in the same terminal. yt2karaoke enables both runtimes and the
 **YouTube asks to sign in or reports bot detection.** Some networks, VPNs, and
 hosted CI runners are restricted by YouTube even when the same link works
 elsewhere. Try another network, or convert a local file you are authorized to
-use. yt2karaoke does not read browser cookies or account credentials.
+use. As a last resort, export Netscape-format YouTube cookies to a file and set
+`YT2KARAOKE_COOKIES_FILE=/path/to/cookies.txt`; yt-dlp may update that file.
+yt2karaoke never reads browser cookie stores directly.
 
 **A link is rejected.** The studio accepts YouTube video URLs. Upload other
 media with **Local file**.

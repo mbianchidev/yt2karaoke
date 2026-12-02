@@ -9,17 +9,29 @@ from typing import Optional
 import yt_dlp
 
 
+COOKIES_FILE_ENV = "YT2KARAOKE_COOKIES_FILE"
+
+
 class DownloadError(Exception):
     """Raised when a YouTube download fails."""
 
 
 def _ydl_options() -> dict[str, object]:
-    return {
+    options: dict[str, object] = {
         "quiet": True,
         "noprogress": True,
         "noplaylist": True,
         "js_runtimes": {"deno": {}, "node": {}},
     }
+    cookies_file = os.environ.get(COOKIES_FILE_ENV, "").strip()
+    if cookies_file:
+        if not Path(cookies_file).is_file():
+            raise DownloadError(
+                f"{COOKIES_FILE_ENV} points to {cookies_file!r}, which is not a readable file. "
+                "Export Netscape-format YouTube cookies to that path or unset the variable."
+            )
+        options["cookiefile"] = cookies_file
+    return options
 
 
 def download_audio(

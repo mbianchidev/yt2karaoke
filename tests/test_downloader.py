@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from yt2karaoke.downloader import DownloadError, download_audio, get_video_info
+from yt2karaoke.downloader import COOKIES_FILE_ENV, DownloadError, download_audio, get_video_info
 
 
 # ---------------------------------------------------------------------------
@@ -114,3 +114,28 @@ def test_youtube_enables_available_javascript_runtimes(operation, tmp_path):
     assert "deno" in options["js_runtimes"]
     assert "node" in options["js_runtimes"]
     assert options["noplaylist"] is True
+
+
+def test_no_cookie_file_is_used_by_default(monkeypatch):
+    monkeypatch.delenv(COOKIES_FILE_ENV, raising=False)
+    with patch("yt_dlp.YoutubeDL") as mock_ydl:
+        mock_ydl.return_value.__enter__.return_value.extract_info.return_value = _make_ydl_info()
+        get_video_info("https://youtube.com/watch?v=test123")
+    assert "cookiefile" not in mock_ydl.call_args.args[0]
+
+
+def test_cookie_file_from_environment_is_passed_to_yt_dlp(monkeypatch, tmp_path):
+    cookies = tmp_path / "cookies.txt"
+    cookies.write_text("# Netscape HTTP Cookie File\n", encoding="utf-8")
+    monkeypatch.setenv(COOKIES_FILE_ENV, str(cookies))
+    with patch("yt_dlp.YoutubeDL") as mock_ydl:
+        mock_ydl.return_value.__enter__.return_value.extract_info.return_value = _make_ydl_info()
+        download_audio("https://youtube.com/watch?v=test123", output_dir=tmp_path, filename="test")
+    assert mock_ydl.call_args.args[0]["cookiefile"] == str(cookies)
+
+
+def test_missing_cookie_file_fails_before_contacting_youtube(monkeypatch, tmp_path):
+    monkeypatch.setenv(COOKIES_FILE_ENV, str(tmp_path / "missing.txt"))
+    with patch("yt_dlp.YoutubeDL") as mock_ydl, pytest.raises(DownloadError, match=COOKIES_FILE_ENV):
+        get_video_info("https://youtube.com/watch?v=test123")
+    mock_ydl.assert_not_called()

@@ -53,7 +53,7 @@ The encoded-media tests verify H.264/AAC, 16:9 output, `yuv420p`, fast-start met
 
 `.github/workflows/youtube-full-song.yml` runs the deterministic suite, builds and checks the installed wheel, audits dependencies, and processes the complete user-selected YouTube source with real yt-dlp, Demucs, Whisper-small and FFmpeg.
 
-The full-song workflow is **manual only**: it does not run on pull requests or pushes and is not a required check. YouTube blocks GitHub-hosted runners ("Sign in to confirm you're not a bot"), and the job needs real models and up to 35 minutes. Maintainers run it by hand from **Actions > Full-song karaoke CI > Run workflow**, or with `gh workflow run youtube-full-song.yml --ref <branch>`, choosing the branch to test. It passes only where YouTube allows the runner's network, for example a self-hosted runner; otherwise run `pytest tests/live -m live_youtube` locally before merging changes to the YouTube, Demucs, Whisper or FFmpeg path.
+The full-song workflow is **manual only**: it does not run on pull requests or pushes and is not a required check. YouTube blocks GitHub-hosted runners ("Sign in to confirm you're not a bot"), and the job needs real models and up to 35 minutes. Maintainers run it by hand from **Actions > Full-song karaoke CI > Run workflow**, or with `gh workflow run youtube-full-song.yml --ref <branch>`, choosing the branch to test. It passes only where YouTube allows the runner's network: with the `YT_COOKIES` secret (below) set, or on a self-hosted runner; otherwise run `pytest tests/live -m live_youtube` locally before merging changes to the YouTube, Demucs, Whisper or FFmpeg path.
 
 The live test uses the full approximately 218-second recording, not a cropped or mocked substitute. It checks automatic word timestamps, subtitle exports, full-duration 720p H.264/AAC encoding, fast-start metadata, and a separate 10% original-vocal mix. The mixed export must preserve the video stream and timing; decoded audio must measure within 0.015 of the requested linear vocal gain. It does not claim word-for-word transcription accuracy against a reference lyric sheet.
 
@@ -68,7 +68,12 @@ YT2KARAOKE_ARTIFACT_DIR=/absolute/path/to/reports \
   pytest tests/live -m live_youtube --junitxml=/absolute/path/to/reports/live.xml
 ```
 
-Pull requests from forks run with a read-only token and no repository secrets; the CI and full-song workflows need none.
+Pull requests from forks run with a read-only token and no repository secrets. CI needs none. The full-song workflow reads one optional secret, `YT_COOKIES`, to get past YouTube's bot check on hosted runners:
+
+1. In a private browser window, sign in to a throwaway YouTube account, export its `youtube.com` cookies in Netscape format (see the [yt-dlp cookie guide](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)), then close the window without signing out.
+2. Save the file contents as the repository secret: `gh secret set YT_COOKIES < cookies.txt`, then delete the local file.
+
+The live step writes the secret to an owner-only file under `$RUNNER_TEMP`, points `YT2KARAOKE_COOKIES_FILE` at it and deletes it when the step ends; it is never uploaded. Without the secret the step warns and runs unauthenticated. Cookies expire or get rotated by YouTube; refresh the secret when the bot check returns. Locally, set `YT2KARAOKE_COOKIES_FILE=/path/to/cookies.txt` for the same behavior.
 
 The workflow uses one CPU-only Linux job, two model/encoder threads, dependency caching and public model-weight caching. It cancels an obsolete run on the same ref. Source recordings, separated song stems, full lyrics and full-song renders stay in a private temporary directory and are removed after the test. They are never cached or uploaded.
 
@@ -76,7 +81,7 @@ The audit exports the actual installed versions and maps only official `torch+cp
 
 Uploaded artifacts expire after **3 days**. An explicit file allowlist contains only the technical JSON report, JUnit reports, dependency audit, and a bounded preview of at most five seconds with at most 40 lyric characters and a 10% vocal guide. Failure reports contain counts and stage/error information, not transcript text. Cancellation does not keep an obsolete run alive just to upload artifacts.
 
-This is a live external-service test: network errors, unavailable media, YouTube sign-in/bot restrictions, model-download failures, missing tools and invalid output fail the test. It never substitutes generated media or skips a failed download. Hosted runners may be restricted by YouTube even when local access works; use an authorized runner/network if that occurs. No browser cookies or other account credentials are configured.
+This is a live external-service test: network errors, unavailable media, YouTube sign-in/bot restrictions, model-download failures, missing tools and invalid output fail the test. It never substitutes generated media or skips a failed download. Hosted runners may be restricted by YouTube even when local access works; set the optional `YT_COOKIES` secret or use an authorized runner/network if that occurs.
 
 ## Modules
 
