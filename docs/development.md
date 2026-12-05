@@ -126,6 +126,8 @@ node scripts/check_website.mjs
 
 `.github/workflows/website.yml` runs the check on PRs that touch the site and deploys `website/` to GitHub Pages on `main`. Repository Pages uses **GitHub Actions** as its source with the custom domain `yt2karaoke.synctune.it`; DNS is a `CNAME` record to `mbianchidev.github.io` in the `synctune.it` Vercel DNS zone (`vercel dns ls synctune.it`).
 
+The **Sing along** section embeds the official Wham! *Last Christmas* karaoke video (YouTube ID `JRNs1yGfbsU`). `initVideo` in `app.js` loads it from `youtube-nocookie.com` only after the visitor presses play, so the page makes no third-party requests on load; without JavaScript the button links to YouTube. The footer credits [SyncTune music](https://music.synctune.it/) and [track2stem](https://github.com/mbianchidev/track2stem).
+
 The New Year's Eve 2027 banner and section are temporary: `app.js` shows them only until January 2, 2027 (visitor's local time). Remove the `nye` markup, styles and `initNewYear` afterwards.
 
 ## Publishing releases
