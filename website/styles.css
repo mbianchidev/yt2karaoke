@@ -831,6 +831,7 @@ input[type="range"]::-moz-range-thumb {
 .copy.is-done { color: var(--mint); border-color: var(--mint); }
 .install-foot { padding: 1.1rem 1.5rem; color: var(--soft); font-size: .98rem; border-top: 1px solid #ffffff10; }
 .install-foot code { font-family: var(--mono); font-size: .9em; padding: .1rem .4rem; border-radius: 6px; background: #ffffff12; color: var(--ink); }
+.room { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-top: 1.5rem; }
 .install-foot a { color: var(--pink); }
 
 /* CTA */
@@ -896,6 +897,7 @@ input[type="range"]::-moz-range-thumb {
   .track::before { left: .6rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, var(--violet-deep), var(--pink), var(--lyric)); }
   .track li { padding: 0 0 0 2.75rem; }
   .footer-inner { grid-template-columns: 1fr; }
+  .room { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {

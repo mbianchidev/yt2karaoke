@@ -263,15 +263,21 @@
       <div class="section-head reveal">
         <p class="kicker">Get started</p>
         <h2 id="start-title">Install</h2>
-        <p>You need Python 3.11 to 3.14, ffmpeg, and Node.js 22+ or Deno 2.3+ for YouTube links. The first conversion also downloads the AI models, so it is slower.</p>
+        <p>One line on macOS or Linux: it installs what is missing (Python, ffmpeg, Node.js), sets up yt2karaoke, starts the studio and prints the addresses to open. The first install and the first conversion download the AI models, so they are slower.</p>
       </div>
       <div class="install reveal">
         <div class="tabs" role="tablist" aria-label="Install method">
-          <button class="tab" role="tab" type="button" id="tab-source" aria-controls="panel-source" aria-selected="true">From source</button>
+          <button class="tab" role="tab" type="button" id="tab-oneline" aria-controls="panel-oneline" aria-selected="true">One line</button>
+          <button class="tab" role="tab" type="button" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">From source</button>
           <button class="tab" role="tab" type="button" id="tab-release" aria-controls="panel-release" aria-selected="false" tabindex="-1">macOS release</button>
           <button class="tab" role="tab" type="button" id="tab-cli" aria-controls="panel-cli" aria-selected="false" tabindex="-1">CLI only</button>
         </div>
-        <div class="panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0">
+        <div class="panel" role="tabpanel" id="panel-oneline" aria-labelledby="tab-oneline" tabindex="0">
+          <pre><code><span class="c"># install, start the studio and print its addresses</span>
+curl -fsSL https://yt2karaoke.synctune.it/install.sh | bash</code></pre>
+          <button class="copy" type="button" data-copy="panel-oneline">Copy</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" tabindex="0" hidden>
           <pre><code><span class="c"># clone and install</span>
 git clone https://github.com/mbianchidev/yt2karaoke.git
 cd yt2karaoke
@@ -294,7 +300,19 @@ yt2karaoke convert "https://youtube.com/watch?v=YOUR_VIDEO_ID" \
   --vocals-volume 0.25 -o ./output</code></pre>
           <button class="copy" type="button" data-copy="panel-cli">Copy</button>
         </div>
-        <p class="install-foot">Then open <code>localhost:5000</code>, paste a link and press <strong>Add to queue</strong>. Stuck? Read the <a href="https://github.com/mbianchidev/yt2karaoke/blob/main/docs/troubleshooting.md">troubleshooting guide</a>.</p>
+        <p class="install-foot">Then open the address it prints, paste a link and press <strong>Add to queue</strong>. Want to see what runs first? <a href="/install.sh">Read the install script</a>. Stuck? Read the <a href="https://github.com/mbianchidev/yt2karaoke/blob/main/docs/troubleshooting.md">troubleshooting guide</a>.</p>
+      </div>
+      <div class="room">
+        <article class="tile reveal">
+          <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3>Put it on the TV</h3>
+          <p>Recommended: open the <strong>On your TV</strong> address the installer prints in your smart TV's browser, on the same Wi-Fi as the laptop. Or plug the laptop into the TV with HDMI and use the stage window, so everyone can read the lyrics.</p>
+        </article>
+        <article class="tile reveal">
+          <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>
+          <h3>Fancier: a real mic</h3>
+          <p>Connect a microphone to an audio interface or a PA and speaker system so the whole room hears the singer. On the laptop, pick it in <strong>Live sound</strong> to add pitch, EQ and compression.</p>
+        </article>
       </div>
     </section>
 

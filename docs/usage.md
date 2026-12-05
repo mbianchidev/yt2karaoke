@@ -6,6 +6,35 @@ Python 3.11-3.14 are supported; 3.14 is recommended. Demucs' native `sphn` depen
 
 For YouTube sources, install Node.js 22+ or Deno 2.3+ in `PATH` as well. The downloader enables either runtime automatically, and the project's `yt-dlp[default]` dependency includes its matching `yt-dlp-ejs` challenge solver. No browser cookies or remote solver downloads are configured. See the [yt-dlp EJS setup guide](https://github.com/yt-dlp/yt-dlp/wiki/EJS) for runtime installation details.
 
+### One-line installer
+
+On macOS or Linux:
+
+```bash
+curl -fsSL https://yt2karaoke.synctune.it/install.sh | bash
+```
+
+The [script](../website/install.sh) installs missing Python 3.11 to 3.14, ffmpeg and Node.js with Homebrew (macOS) or apt, dnf or pacman (Linux, asks for `sudo`), creates a virtual environment in `~/.yt2karaoke/venv`, installs yt2karaoke from the `main` branch, picks a free port starting at 5000, and starts the studio. It prints two addresses:
+
+- **On this computer** (`http://localhost:PORT`): the full studio, including the browser microphone mixer, which needs localhost or HTTPS.
+- **On your TV** (`http://LAN-IP:PORT`): the same studio for a smart TV or another device on the same network. It plays the song and lyrics there; the browser microphone mixer is not available over plain HTTP. The stage window only syncs inside one browser, so for a TV either open this address on the TV or connect the laptop to the TV with HDMI and use **Open stage window**.
+
+For a fancier setup, connect a microphone to an audio interface or a PA/speaker system. Plugged into the laptop, it appears in **Live sound**; plugged into a mixer or speaker, the room hears it directly.
+
+The installer binds the studio to `0.0.0.0` so the TV can reach it. Anyone on your network can then use it while it runs; do not expose it to the internet. macOS may ask to allow incoming connections for Python. Rerun the same line to upgrade. Environment overrides:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `YT2KARAOKE_HOST` | `0.0.0.0` | Use `127.0.0.1` to keep the studio on this computer only |
+| `YT2KARAOKE_PORT` | `5000` | First port to try |
+| `YT2KARAOKE_SONGS` | `~/yt2karaoke-songs` | Converted songs |
+| `YT2KARAOKE_HOME` | `~/.yt2karaoke` | Install folder; delete it to uninstall |
+| `YT2KARAOKE_REF` | `main` | Branch or tag to install |
+| `YT2KARAOKE_NO_RUN` | unset | `1` installs without starting the studio |
+| `YT2KARAOKE_NO_DEPS` | unset | `1` skips the system package manager |
+
+Example: `curl -fsSL https://yt2karaoke.synctune.it/install.sh | YT2KARAOKE_HOST=127.0.0.1 bash`.
+
 ### From GitHub Releases (macOS)
 
 Download the `.whl` file from a published [GitHub Release](https://github.com/mbianchidev/yt2karaoke/releases). Run the following in the download directory, replacing `0.1.0` with the downloaded version:
