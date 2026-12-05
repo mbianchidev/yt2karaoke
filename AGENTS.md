@@ -55,9 +55,13 @@ Do not create tags or publish releases to validate a change; see
   files. Do not add CDN dependencies or restore MoviePy's `Pillow<12` pin.
 - The studio is a local server bound to `127.0.0.1` by default. Do not change
   that default or weaken upload and path validation.
+  Only `website/install.sh` passes `--host 0.0.0.0` explicitly, opt-out via
+  `YT2KARAOKE_HOST=127.0.0.1`, so a TV on the home network can open it.
 - Tests use generated media and original lyrics only. Mock download,
   separation, and transcription in deterministic tests. Never commit
   copyrighted recordings, cookies, credentials, or personal data.
+  The only exception is the maintainer-approved website demo in
+  `website/assets/video/`; do not add more.
 - Live CI must never cache or upload full-song media, stems, or lyrics.
 - Follow [ACCESSIBILITY.md](ACCESSIBILITY.md) for UI changes and update the
   relevant docs when behavior, options, or setup change.

@@ -126,6 +126,10 @@ node scripts/check_website.mjs
 
 `.github/workflows/website.yml` runs the check on PRs that touch the site and deploys `website/` to GitHub Pages on `main`. Repository Pages uses **GitHub Actions** as its source with the custom domain `yt2karaoke.synctune.it`; DNS is a `CNAME` record to `mbianchidev.github.io` in the `synctune.it` Vercel DNS zone (`vercel dns ls synctune.it`).
 
+`website/install.sh` is the one-line installer served at `https://yt2karaoke.synctune.it/install.sh`; keep it POSIX-friendly bash, check it with `bash -n` and `shellcheck`, and keep its options in sync with [the usage guide](usage.md#one-line-installer).
+
+The **Sing along** section self-hosts a demo rendered with the CLI: `website/assets/video/last-christmas-karaoke.mp4` (Wham! *Last Christmas*, compressed with `ffmpeg -c:v libx264 -preset slow -crf 30 -c:a aac -b:a 128k -movflags +faststart`) and its WebP poster. The `<video>` uses `preload="none"`, so it downloads only when played. The footer credits [SyncTune music](https://music.synctune.it/) and [track2stem](https://github.com/mbianchidev/track2stem).
+
 The New Year's Eve 2027 banner and section are temporary: `app.js` shows them only until January 2, 2027 (visitor's local time). Remove the `nye` markup, styles and `initNewYear` afterwards.
 
 ## Publishing releases

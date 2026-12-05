@@ -29,7 +29,15 @@ Your local karaoke studio. yt2karaoke turns a YouTube link or a local audio file
 
 ## Quickstart
 
-Requires **Python 3.11 to 3.14** (3.14 recommended), **ffmpeg/ffprobe** in `PATH`, and **Node.js 22+ or Deno 2.3+** for YouTube links.
+One line on macOS or Linux installs what is missing (Python, ffmpeg, Node.js via Homebrew, apt, dnf or pacman), installs yt2karaoke in `~/.yt2karaoke`, starts the studio and prints the addresses to open:
+
+```bash
+curl -fsSL https://yt2karaoke.synctune.it/install.sh | bash
+```
+
+Karaoke is better on the big screen: open the printed **On your TV** address in your smart TV's browser on the same network as the laptop, or connect the laptop to the TV and use the stage window. For a fancier setup, connect a microphone to an audio interface or a PA/speaker system. See [one-line installer](docs/usage.md#one-line-installer) for options.
+
+Or install from a checkout. It requires **Python 3.11 to 3.14** (3.14 recommended), **ffmpeg/ffprobe** in `PATH`, and **Node.js 22+ or Deno 2.3+** for YouTube links.
 
 ```bash
 git clone https://github.com/mbianchidev/yt2karaoke.git
