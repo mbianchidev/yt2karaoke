@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11 to 3.14](https://img.shields.io/badge/python-3.11--3.14-blue.svg)](docs/usage.md#setup)
 
-[Documentation](docs/README.md) · [Report a bug](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/mbianchidev/yt2karaoke/issues/new?template=feature_request.yml) · [Releases](https://github.com/mbianchidev/yt2karaoke/releases)
+[Website](https://yt2karaoke.synctune.it) · [Documentation](docs/README.md) · [Report a bug](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/mbianchidev/yt2karaoke/issues/new?template=feature_request.yml) · [Releases](https://github.com/mbianchidev/yt2karaoke/releases)
 
 ![The yt2karaoke studio playing a synthetic test song with the sung word highlighted in yellow, next to the vocal mix controls](docs/images/studio.webp)
 

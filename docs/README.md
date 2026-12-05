@@ -13,7 +13,8 @@
 
 - [Development guide](development.md): setup, checks, browser and media tests,
   CI workflows, module map, bundled assets, and
-  [publishing releases](development.md#publishing-releases).
+  [publishing releases](development.md#publishing-releases) and the
+  [project website](development.md#website).
 - [AGENTS.md](../AGENTS.md): concise instructions and invariants for coding
   agents.
 

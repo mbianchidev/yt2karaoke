@@ -113,6 +113,21 @@ The project's own code is MIT-licensed ([LICENSE](../LICENSE)). Because the whee
 
 The renderer uses FFmpeg directly so Pillow can receive current security updates. Do not restore MoviePy's `Pillow<12` constraint. Pillow 13+ and pytest 9.0.3+ are required.
 
+## Website
+
+The project website at [yt2karaoke.synctune.it](https://yt2karaoke.synctune.it) lives in `website/`: plain HTML, CSS and JavaScript with no build step or dependencies. It reuses the studio's logo and self-hosted fonts (OFL notices in `website/assets/fonts/`).
+
+Preview it locally and run the dependency-free check (local links and assets resolve, scripts parse, `CNAME` is set):
+
+```bash
+python3 -m http.server 8000 --directory website
+node scripts/check_website.mjs
+```
+
+`.github/workflows/website.yml` runs the check on PRs that touch the site and deploys `website/` to GitHub Pages on `main`. Repository Pages uses **GitHub Actions** as its source with the custom domain `yt2karaoke.synctune.it`; DNS is a `CNAME` record to `mbianchidev.github.io` in the `synctune.it` Vercel DNS zone (`vercel dns ls synctune.it`).
+
+The New Year's Eve 2027 banner and section are temporary: `app.js` shows them only until January 2, 2027 (visitor's local time). Remove the `nye` markup, styles and `initNewYear` afterwards.
+
 ## Publishing releases
 
 `.github/workflows/publish.yml` publishes the wheel, source archive and `SHA256SUMS` to GitHub Releases when a `v*` tag is pushed. It does not publish to PyPI or produce a standalone desktop installer.
