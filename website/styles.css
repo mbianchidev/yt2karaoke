@@ -861,48 +861,8 @@ input[type="range"]::-moz-range-thumb {
 /* Sing along video */
 .xmas-player { max-width: 960px; margin: 0 auto; }
 .video { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(120% 90% at 50% 0%, #3b1630, var(--night) 70%); }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  color: var(--ink);
-  text-decoration: none;
-  overflow: hidden;
-}
-.video-snow {
-  position: absolute;
-  inset: -50% 0 0;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
-    radial-gradient(2px 2px at 70% 20%, #fffc, transparent),
-    radial-gradient(3px 3px at 40% 70%, #fff9, transparent),
-    radial-gradient(2px 2px at 85% 60%, #fff, transparent),
-    radial-gradient(3px 3px at 10% 80%, #fffa, transparent);
-  background-size: 220px 220px;
-  animation: snow 12s linear infinite;
-  opacity: .7;
-}
-.video-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), var(--rose));
-  box-shadow: 0 16px 40px -10px #ff5c7aaa;
-  transition: transform .3s var(--ease);
-}
-.video-icon svg { width: 2.2rem; height: 2.2rem; fill: #fff; margin-left: .2rem; }
-.video-label { position: relative; font: 600 1.15rem var(--display); }
-.video-play:hover .video-icon, .video-play:focus-visible .video-icon { transform: scale(1.08); }
-.video-play:focus-visible { outline: 3px solid var(--lyric); outline-offset: -6px; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 .video-note { padding: .75rem 1rem; color: var(--muted); font-size: .85rem; text-align: center; }
-@keyframes snow { to { transform: translateY(50%); } }
 
 /* Footer */
 .footer { border-top: 1px solid #ffffff12; background: #0d0b16; }

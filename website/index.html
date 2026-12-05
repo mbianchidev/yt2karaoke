@@ -110,21 +110,22 @@
       <div class="section-head reveal">
         <p class="kicker kicker-gold">Sing along now</p>
         <h2 id="xmas-title">Warm up with Last Christmas</h2>
-        <p>It's December, so here is the karaoke classic everyone already knows. Press play, read the lyrics off the screen, and you are ready for karaoke night.</p>
+        <p>It's December, so here is the classic everyone already knows, converted by yt2karaoke itself. Press play and sing.</p>
       </div>
       <figure class="browser xmas-player reveal">
         <div class="browser-bar" aria-hidden="true">
           <span></span><span></span><span></span>
-          <span class="browser-url">Wham! &middot; Last Christmas</span>
+          <span class="browser-url">last-christmas.mp4</span>
         </div>
-        <div class="video" id="xmas-video" data-video-id="JRNs1yGfbsU" data-video-title="Wham! - Last Christmas (Official Karaoke Video)">
-          <a class="video-play" href="https://www.youtube.com/watch?v=JRNs1yGfbsU">
-            <span class="video-snow" aria-hidden="true"></span>
-            <span class="video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="video-label">Play Last Christmas karaoke</span>
-          </a>
+        <div class="video">
+          <video controls playsinline preload="none" width="1280" height="720"
+            poster="/assets/video/last-christmas-poster.webp"
+            aria-label="Last Christmas karaoke video made with yt2karaoke: instrumental with word-timed lyrics">
+            <source src="/assets/video/last-christmas-karaoke.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="/assets/video/last-christmas-karaoke.mp4">Download the MP4</a>.
+          </video>
         </div>
-        <figcaption class="video-note">Official karaoke video by Wham! on YouTube. It loads from youtube-nocookie.com only after you press play.</figcaption>
+        <figcaption class="video-note">Made with the yt2karaoke CLI: vocals removed, every word timed by Whisper, rendered with the plasma background. Lyrics are transcribed automatically and may contain mistakes.</figcaption>
       </figure>
     </section>
 
@@ -322,7 +323,7 @@ yt2karaoke convert "https://youtube.com/watch?v=YOUR_VIDEO_ID" \
         <li><a href="https://github.com/mbianchidev/yt2karaoke/blob/main/LICENSE">MIT License</a></li>
       </ul>
       <p class="footer-small" id="trademarks">KaraFun is a registered trademark of its respective owner. yt2karaoke is an independent open source project and is not affiliated with, sponsored by or endorsed by KaraFun. YouTube is a trademark of Google LLC. Other names are trademarks of their respective owners and are used only to describe compatibility.</p>
-      <p class="footer-small">Vocal separation powered by <a href="https://github.com/mbianchidev/track2stem">track2stem</a>. Last Christmas is a song by Wham!, shown through its official YouTube karaoke video.</p>
+      <p class="footer-small">Vocal separation powered by <a href="https://github.com/mbianchidev/track2stem">track2stem</a>. Last Christmas is written by George Michael and performed by Wham!; the demo is a karaoke render of their recording.</p>
       <p class="footer-small">A <a href="https://music.synctune.it/">SyncTune music</a> project &middot; <span id="year">2026</span></p>
     </div>
   </footer>

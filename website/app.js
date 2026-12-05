@@ -295,31 +295,12 @@ function initNewYear() {
   window.setInterval(update, 1000);
 }
 
-function initVideo() {
-  const box = document.getElementById("xmas-video");
-  const trigger = box?.querySelector(".video-play");
-  if (!trigger) return;
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.videoId)}?autoplay=1&rel=0`;
-    iframe.title = box.dataset.videoTitle;
-    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.addEventListener("error", () => console.error("yt2karaoke: the karaoke video failed to load"));
-    trigger.replaceWith(iframe);
-    iframe.focus();
-  });
-}
-
 initNav();
 initStage();
 initMixer();
 initTabs();
 initCopy();
 initReveal();
-initVideo();
 initNewYear();
 
 const year = document.getElementById("year");

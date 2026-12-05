@@ -58,6 +58,8 @@ Do not create tags or publish releases to validate a change; see
 - Tests use generated media and original lyrics only. Mock download,
   separation, and transcription in deterministic tests. Never commit
   copyrighted recordings, cookies, credentials, or personal data.
+  The only exception is the maintainer-approved website demo in
+  `website/assets/video/`; do not add more.
 - Live CI must never cache or upload full-song media, stems, or lyrics.
 - Follow [ACCESSIBILITY.md](ACCESSIBILITY.md) for UI changes and update the
   relevant docs when behavior, options, or setup change.
