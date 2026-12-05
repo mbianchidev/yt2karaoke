@@ -935,3 +935,17 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .lost-title { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
+
+.hero h1 .ask {
+  display: block;
+  margin-bottom: .2em;
+  font-size: .56em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  color: var(--soft);
+  text-wrap: balance;
+}
+.hero h1 .yes { display: inline-block; padding-bottom: .08em; }
+.tm-note { margin-top: 1rem; color: var(--muted); font-size: .82rem; }
+.tm-note a { color: inherit; text-underline-offset: 3px; }

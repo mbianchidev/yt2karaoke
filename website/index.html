@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>yt2karaoke: turn any song into karaoke night</title>
-  <meta name="description" content="Paste a YouTube link or drop an audio file. yt2karaoke separates the vocals, syncs every word and opens a karaoke studio in your browser. Free, open source, runs on your machine.">
+  <title>yt2karaoke: can we have KaraFun at home? Yes you can</title>
+  <meta name="description" content="Paste a YouTube link or pick an audio file. yt2karaoke takes the vocals out, times every word and plays it in a karaoke studio in your browser. Free and open source, runs on your computer.">
   <meta name="theme-color" content="#120f1d">
   <link rel="canonical" href="https://yt2karaoke.synctune.it/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="yt2karaoke: turn any song into karaoke night">
-  <meta property="og:description" content="Paste a link, wait a moment, sing. Word-synced lyrics, a live vocal mix and a stage window, all running locally.">
+  <meta property="og:title" content="yt2karaoke: can we have KaraFun at home? Yes you can">
+  <meta property="og:description" content="Turns a YouTube link or an audio file into a karaoke video with word-timed lyrics. Runs on your computer.">
   <meta property="og:url" content="https://yt2karaoke.synctune.it/">
   <meta property="og:image" content="https://yt2karaoke.synctune.it/assets/studio.webp">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -22,11 +22,11 @@
 
   <aside class="nye" id="nye" aria-label="New Year's Eve 2027" hidden>
     <div class="nye-inner">
-      <span class="nye-tag">Limited time</span>
-      <p class="nye-text"><strong>New Year's Eve 2027</strong> karaoke countdown:
+      <span class="nye-tag">New Year's Eve</span>
+      <p class="nye-text">Karaoke countdown to <strong>2027</strong>:
         <span class="nye-clock" id="nye-clock" aria-live="off">--d --h --m --s</span>
       </p>
-      <a class="nye-link" href="#new-year">Plan the party</a>
+      <a class="nye-link" href="#new-year">Plan your party</a>
       <button class="nye-close" type="button" id="nye-close" aria-label="Hide the New Year's Eve banner">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -57,9 +57,9 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free, open source, runs on your machine</p>
-        <h1 id="hero-title">Any song.<br><span class="grad">Your stage.</span><br>Tonight.</h1>
-        <p class="lede">Paste a YouTube link or drop an audio file. yt2karaoke pulls the vocals out, lights up every word in time and hands you the mic in a browser studio.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source. Runs on your computer.</p>
+        <h1 id="hero-title"><span class="ask">Can we have KaraFun at home?</span> <span class="grad yes">Yes you can!</span></h1>
+        <p class="lede">Paste a YouTube link or pick an audio file. yt2karaoke removes the vocals, finds when each word is sung, and gives you a karaoke screen and a mic mixer in your browser. No subscription, no account.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#start">Start singing
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -68,9 +68,10 @@
         </div>
         <ul class="hero-points" aria-label="Highlights">
           <li>No account</li>
-          <li>No uploads</li>
+          <li>Nothing uploaded</li>
           <li>MIT licensed</li>
         </ul>
+        <p class="tm-note">Not affiliated with or endorsed by KaraFun. <a href="#trademarks">Trademarks</a></p>
       </div>
 
       <figure class="stage" aria-labelledby="stage-caption">
@@ -106,15 +107,15 @@
 
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="section-head reveal">
-        <p class="kicker">Three steps, zero fuss</p>
-        <h2 id="how-title">Paste. Wait a moment. Sing.</h2>
-        <p>If you can copy a link, you can host karaoke night. The heavy lifting happens while you pick the next song.</p>
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Paste a link, wait, sing</h2>
+        <p>If you can copy a URL, you can run karaoke night. A song takes a few minutes to convert, so queue the next one while someone is singing.</p>
       </div>
       <ol class="steps">
         <li class="step reveal">
           <span class="step-num" aria-hidden="true">1</span>
           <h3>Paste a link or drop a file</h3>
-          <p>A YouTube URL or your own audio. Add a singer name so everyone knows whose turn it is.</p>
+          <p>A YouTube URL or an audio file from your computer. Add the singer's name if you want the stage to call them up.</p>
           <div class="mock-input" aria-hidden="true">
             <span class="mock-url">youtube.com/watch?v=<span class="typing">your-song</span></span>
             <span class="mock-btn">Add to queue</span>
@@ -122,8 +123,8 @@
         </li>
         <li class="step reveal">
           <span class="step-num" aria-hidden="true">2</span>
-          <h3>Let the AI do its thing</h3>
-          <p>Demucs lifts the vocals out, Whisper times every word, FFmpeg renders a karaoke video.</p>
+          <h3>Wait a few minutes</h3>
+          <p>Demucs removes the vocals, Whisper finds when each word is sung, and FFmpeg renders the karaoke video.</p>
           <div class="mock-status" aria-hidden="true">
             <span class="pill pill-done">Separated</span>
             <span class="pill pill-done">Transcribed</span>
@@ -132,8 +133,8 @@
         </li>
         <li class="step reveal">
           <span class="step-num" aria-hidden="true">3</span>
-          <h3>Grab the mic</h3>
-          <p>Hit play, throw the stage window on the TV and sing. Shy? Blend the original singer back in.</p>
+          <h3>Sing</h3>
+          <p>Press play and put the stage window on the TV. Don't know the second verse? Turn the original singer back up.</p>
           <div class="mock-mic" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -144,8 +145,8 @@
     <section class="section showcase" aria-labelledby="showcase-title">
       <div class="section-head reveal">
         <p class="kicker">The studio</p>
-        <h2 id="showcase-title">Your whole party, in one tab</h2>
-        <p>Queue, player, live mixer and stage controls live side by side. Light, dark or system theme, fully keyboard accessible.</p>
+        <h2 id="showcase-title">One page runs the night</h2>
+        <p>Add songs, watch the preview and set the mix without switching tabs. Light and dark themes, and every control works from the keyboard.</p>
       </div>
       <figure class="browser reveal">
         <div class="browser-bar" aria-hidden="true">
@@ -159,38 +160,38 @@
 
     <section class="section features" id="features" aria-labelledby="features-title">
       <div class="section-head reveal">
-        <p class="kicker">Made for karaoke night</p>
-        <h2 id="features-title">Everything a living-room stage needs</h2>
+        <p class="kicker">Features</p>
+        <h2 id="features-title">What's in it</h2>
       </div>
       <div class="bento">
         <article class="tile tile-wide tile-pink reveal">
-          <h3>A safety net for every singer</h3>
-          <p>Blend 0 to 100% of the original vocals live. Belt it solo, or let the guide vocal carry you through the tricky bridge. You can also export a guide-vocal MP4.</p>
+          <h3>Bring the original singer back</h3>
+          <p>A slider mixes 0 to 100% of the original vocals back in while you sing. Useful for the verse nobody remembers. You can also export a video with the guide vocal included.</p>
           <div class="tile-meter" aria-hidden="true"><span style="--w: 0%">Solo</span><span style="--w: 35%">Duet-ish</span><span style="--w: 100%">Backup</span></div>
         </article>
         <article class="tile reveal">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <h3>Stage window</h3>
-          <p>A muted, synced lyrics screen for the TV or projector. The mixer stays on your laptop.</p>
+          <p>A second window with only the video and lyrics, for the TV or projector. It is muted, so the sound comes from the laptop.</p>
         </article>
         <article class="tile reveal">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg>
-          <h3>Party queue</h3>
-          <p>Singer names, countdowns between songs, and friends can add tracks while the current one plays.</p>
+          <h3>Queue with names</h3>
+          <p>Give each song a singer and the stage shows who is up next, with a countdown. Friends can add songs while one is playing.</p>
         </article>
         <article class="tile reveal">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>
           <h3>Mic effects</h3>
-          <p>Pitch shift, three-band EQ and compression on your live voice. Chipmunk mode is +7 semitones.</p>
+          <p>Pitch shift, EQ and compression for your live mic. The High pitch preset is +7 semitones. Use it responsibly.</p>
         </article>
         <article class="tile reveal">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></svg>
-          <h3>Lyrics you can fix</h3>
-          <p>Timed lyrics export as JSON, LRC and ASS. Bring your own timed lyrics for local files.</p>
+          <h3>Fix the lyrics</h3>
+          <p>Whisper gets words wrong sometimes. Lyrics export as JSON, LRC and ASS, and local files can use your own timed lyrics.</p>
         </article>
         <article class="tile tile-wide tile-violet reveal">
-          <h3>Private by design</h3>
-          <p>Conversion runs on your computer. Your microphone stays in the browser and is never recorded or uploaded. No account, no tracking, no cloud bill.</p>
+          <h3>Runs on your computer</h3>
+          <p>Songs are converted on your machine. Mic audio stays in the browser and is never recorded or uploaded. There is no account and no tracking.</p>
           <ul class="tile-tags">
             <li>Runs on localhost</li><li>No sign-up</li><li>No analytics</li><li>Open source</li>
           </ul>
@@ -201,9 +202,9 @@
     <section class="section nye-section" id="new-year" aria-labelledby="nye-title" hidden>
       <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
       <div class="nye-card reveal">
-        <p class="kicker kicker-gold">December 31 &middot; limited edition</p>
-        <h2 id="nye-title">Sing your way into <span class="year">2027</span></h2>
-        <p>Turn New Year's Eve into a karaoke countdown. Build the queue tonight, so on the 31st all you need is a TV and a crowd.</p>
+        <p class="kicker kicker-gold">December 31, this year only</p>
+        <h2 id="nye-title">Karaoke into <span class="year">2027</span></h2>
+        <p>Hosting New Year's Eve? Convert the songs this week. On the night you only need a laptop, a TV and people willing to sing.</p>
         <div class="countdown" id="countdown" role="timer" aria-label="Time left until 2027">
           <div><span data-unit="d">--</span><small>days</small></div>
           <div><span data-unit="h">--</span><small>hours</small></div>
@@ -211,34 +212,34 @@
           <div><span data-unit="s">--</span><small>seconds</small></div>
         </div>
         <ol class="nye-plan">
-          <li><strong>Queue early.</strong> Convert the party's favourites before guests arrive. Ready songs play instantly.</li>
-          <li><strong>Name the singers.</strong> The stage countdown announces who's up next.</li>
-          <li><strong>Go big screen.</strong> Open the stage window on the TV, keep the mixer on your laptop.</li>
-          <li><strong>Save a slot for midnight.</strong> Time the last song to land on the final ten seconds.</li>
+          <li><strong>Convert songs early.</strong> Each one takes a few minutes. Songs marked Ready play straight away.</li>
+          <li><strong>Add singer names.</strong> The stage countdown shows who is next.</li>
+          <li><strong>Use the TV.</strong> Open the stage window there and keep the mixer on your laptop.</li>
+          <li><strong>Plan the last song.</strong> Pick one that ends close to midnight, or pause it with ten seconds to go.</li>
         </ol>
-        <button class="btn btn-gold" type="button" id="pop">Pop the confetti</button>
+        <button class="btn btn-gold" type="button" id="pop">Test the confetti</button>
       </div>
     </section>
 
     <section class="section pipeline" aria-labelledby="pipeline-title">
       <div class="section-head reveal">
         <p class="kicker">Under the hood</p>
-        <h2 id="pipeline-title">From link to lyrics in five moves</h2>
+        <h2 id="pipeline-title">What happens to a song</h2>
       </div>
       <ol class="track">
-        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Fetch</h3><p>yt-dlp grabs the audio, or you upload a file.</p></li>
+        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Fetch</h3><p>yt-dlp downloads the audio, or you upload a file.</p></li>
         <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Separate</h3><p>Demucs splits vocals from the instrumental.</p></li>
         <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Transcribe</h3><p>Whisper finds a timestamp for every word.</p></li>
-        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Render</h3><p>Animated backgrounds and highlighted lyrics, encoded to MP4.</p></li>
-        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Perform</h3><p>The studio mixes the song, guide vocal and your mic live.</p></li>
+        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Render</h3><p>Pillow draws the background and lyrics, FFmpeg encodes the MP4.</p></li>
+        <li class="reveal"><span class="track-dot" aria-hidden="true"></span><h3>Perform</h3><p>The studio mixes the backing track, the original vocals and your mic live.</p></li>
       </ol>
     </section>
 
     <section class="section start" id="start" aria-labelledby="start-title">
       <div class="section-head reveal">
         <p class="kicker">Get started</p>
-        <h2 id="start-title">Five lines to your first song</h2>
-        <p>You need Python 3.11 to 3.14, ffmpeg, and Node.js 22+ or Deno 2.3+ for YouTube links. The first conversion downloads the AI models, so give it a minute.</p>
+        <h2 id="start-title">Install</h2>
+        <p>You need Python 3.11 to 3.14, ffmpeg, and Node.js 22+ or Deno 2.3+ for YouTube links. The first conversion also downloads the AI models, so it is slower.</p>
       </div>
       <div class="install reveal">
         <div class="tabs" role="tablist" aria-label="Install method">
@@ -275,8 +276,8 @@ yt2karaoke convert "https://youtube.com/watch?v=YOUR_VIDEO_ID" \
 
     <section class="section cta" aria-labelledby="cta-title">
       <div class="cta-card reveal">
-        <h2 id="cta-title">The mic is warm. Who's first?</h2>
-        <p>Star the repo, open an issue with your best idea, or just go sing something terrible with your friends.</p>
+        <h2 id="cta-title">Found a bug? Got an idea?</h2>
+        <p>yt2karaoke is MIT licensed and takes contributions. Open an issue, send a pull request, or star the repo so more people find it.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/mbianchidev/yt2karaoke">View on GitHub</a>
           <a class="btn btn-ghost" href="https://github.com/mbianchidev/yt2karaoke/blob/main/docs/usage.md">Read the guide</a>
@@ -297,6 +298,7 @@ yt2karaoke convert "https://youtube.com/watch?v=YOUR_VIDEO_ID" \
         <li><a href="https://github.com/mbianchidev/yt2karaoke/blob/main/SECURITY.md">Security</a></li>
         <li><a href="https://github.com/mbianchidev/yt2karaoke/blob/main/LICENSE">MIT License</a></li>
       </ul>
+      <p class="footer-small" id="trademarks">KaraFun is a registered trademark of its respective owner. yt2karaoke is an independent open source project and is not affiliated with, sponsored by or endorsed by KaraFun. YouTube is a trademark of Google LLC. Other names are trademarks of their respective owners and are used only to describe compatibility.</p>
       <p class="footer-small">A <a href="https://synctune.it">Synctune</a> project &middot; <span id="year">2026</span></p>
     </div>
   </footer>
