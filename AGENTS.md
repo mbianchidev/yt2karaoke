@@ -15,7 +15,8 @@ Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), and the
 - `website/`: static project website deployed to GitHub Pages; see
   [Website](docs/development.md#website).
 - `scripts/ci_audit_requirements.py`: dependency audit helper used by CI.
-- `.github/workflows/`: `ci.yml` (every PR and `main` push, required),
+- `.github/workflows/`: `ci.yml` (required on PRs and `main` pushes, except
+  website-only and Markdown-only changes),
   `youtube-full-song.yml` (manual dispatch only), `publish.yml` (GitHub
   Releases), `website.yml` (website check and Pages deploy).
 - `docs/`: [user and developer documentation](docs/README.md).

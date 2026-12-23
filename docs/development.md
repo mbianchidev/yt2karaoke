@@ -37,7 +37,7 @@ for script in src/yt2karaoke/player/static/*.js; do node --check "$script"; done
 uv build
 ```
 
-The **CI** workflow (`.github/workflows/ci.yml`) runs the JavaScript syntax checks, the deterministic suite (unit, media and browser tests) and `uv build` on every pull request and every push to `main`; it is the check pull requests must pass. The [full-song workflow](#full-song-ci) is manual only. Both share the `.github/actions/setup-environment` composite action, which installs Node, Python 3.14 with uv, FFmpeg, CPU-only dependencies and Playwright Chromium. Dependabot proposes monthly grouped updates for the pinned actions.
+The **CI** workflow (`.github/workflows/ci.yml`) runs the JavaScript syntax checks, the deterministic suite (unit, media and browser tests) and `uv build` on pull requests and pushes to `main`; it is the check pull requests must pass. It skips changes that touch only the website or Markdown. The [full-song workflow](#full-song-ci) is manual only. Both share the `.github/actions/setup-environment` composite action, which installs Node, Python 3.14 with uv, FFmpeg, CPU-only dependencies and Playwright Chromium. Dependabot proposes monthly grouped updates for the pinned actions.
 
 The browser tests run with both light and dark system preferences and use generated sine-wave media and original test lyrics. Download, separation and transcription services are mocked in these deterministic tests; the pipeline, video encoder, remix, HTTP server, queue, browser controls and file downloads are real. Theme checks cover keyboard selection, persistence, system changes, cross-tab synchronization, blocked storage, contrast and narrow layouts.
 
