@@ -518,6 +518,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .step {
   position: relative;
+  min-width: 0;
   padding: 1.75rem;
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--panel), var(--night-2));
@@ -957,3 +958,11 @@ input[type="range"]::-moz-range-thumb {
 .hero h1 .yes { display: inline-block; padding-bottom: .08em; }
 .tm-note { margin-top: 1rem; color: var(--muted); font-size: .82rem; }
 .tm-note a { color: inherit; text-underline-offset: 3px; }
+
+.policy { padding-bottom: 5rem; }
+.policy h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.policy h2 { margin: 2.2rem 0 0; font-size: 1.4rem; }
+.policy p { max-width: 65ch; margin-top: .9rem; color: var(--soft); }
+
+/* The tilted stage and its glow reach past narrow screens. */
+@media (max-width: 900px) { .hero { overflow-x: clip; } }
