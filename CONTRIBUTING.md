@@ -48,7 +48,8 @@ Follow [ACCESSIBILITY.md](ACCESSIBILITY.md) for studio and stage changes.
    `node --check` for changed studio scripts.
 4. Open the pull request using the template. Explain the problem, the solution,
    and the checks you ran, and state anything you could not verify.
-5. The **CI** workflow runs on every pull request and must pass. The live
+5. The **CI** workflow must pass. It skips pull requests that change only the
+   website or Markdown. The live
    full-song YouTube workflow is manual only, because YouTube blocks hosted
    runners; maintainers may run it by hand or ask for a local
    `pytest tests/live -m live_youtube` result. See
