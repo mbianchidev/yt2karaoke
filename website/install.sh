@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO="mbianchidev/yt2karaoke"
+REPO="synctune-music/yt2karaoke"
 HOME_DIR="${YT2KARAOKE_HOME:-$HOME/.yt2karaoke}"
 SONGS_DIR="${YT2KARAOKE_SONGS:-$HOME/yt2karaoke-songs}"
 PORT="${YT2KARAOKE_PORT:-5000}"

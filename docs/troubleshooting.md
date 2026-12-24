@@ -2,7 +2,7 @@
 
 Start with the terminal running `yt2karaoke`; conversion errors are printed
 there and shown in the studio queue. When reporting a problem, use the
-[bug report form](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml)
+[bug report form](https://github.com/synctune-music/yt2karaoke/issues/new?template=bug_report.yml)
 and redact anything private.
 
 ## Installation

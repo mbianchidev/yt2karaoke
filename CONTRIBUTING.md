@@ -6,10 +6,10 @@ improvements, tests, and focused features are all welcome. Please follow the
 
 ## Issues and proposals
 
-Search [existing issues](https://github.com/mbianchidev/yt2karaoke/issues)
+Search [existing issues](https://github.com/synctune-music/yt2karaoke/issues)
 first, then use the
-[bug report](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml)
-or [feature request](https://github.com/mbianchidev/yt2karaoke/issues/new?template=feature_request.yml)
+[bug report](https://github.com/synctune-music/yt2karaoke/issues/new?template=bug_report.yml)
+or [feature request](https://github.com/synctune-music/yt2karaoke/issues/new?template=feature_request.yml)
 form. Open an issue to discuss substantial changes before implementing them.
 Issues labelled `good first issue` or `help wanted` are good starting points.
 

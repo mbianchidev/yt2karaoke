@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug. Search [existing issues](https://github.com/mbianchidev/yt2karaoke/issues) first.
-        Report security vulnerabilities privately through [SECURITY.md](https://github.com/mbianchidev/yt2karaoke/blob/main/SECURITY.md), not here.
+        Thanks for reporting a bug. Search [existing issues](https://github.com/synctune-music/yt2karaoke/issues) first.
+        Report security vulnerabilities privately through [SECURITY.md](https://github.com/synctune-music/yt2karaoke/blob/main/SECURITY.md), not here.
         Do not attach copyrighted recordings, browser cookies, credentials, or personal data.
   - type: textarea
     id: what-happened
@@ -77,7 +77,7 @@ body:
     attributes:
       label: Checks
       options:
-        - label: I searched existing issues and the [troubleshooting guide](https://github.com/mbianchidev/yt2karaoke/blob/main/docs/troubleshooting.md).
+        - label: I searched existing issues and the [troubleshooting guide](https://github.com/synctune-music/yt2karaoke/blob/main/docs/troubleshooting.md).
           required: true
         - label: I removed credentials, cookies, personal data, and copyrighted media from this report.
           required: true

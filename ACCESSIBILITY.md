@@ -52,7 +52,7 @@ matrix. The rendered video's lyric highlighting is a visual effect, and
 microphone, speaker, and display selection depend on browser support.
 
 Report barriers with the
-[bug report form](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml).
+[bug report form](https://github.com/synctune-music/yt2karaoke/issues/new?template=bug_report.yml).
 Include the task, browser and operating system, any assistive technology and
 its version, steps to reproduce, and the expected behavior. Use synthetic media
 and sanitized screenshots. Use [SECURITY.md](SECURITY.md) instead if a report
