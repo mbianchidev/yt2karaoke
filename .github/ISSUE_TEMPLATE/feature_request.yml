@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search [existing issues](https://github.com/mbianchidev/yt2karaoke/issues) first. Discuss substantial changes here before opening a pull request.
+        Search [existing issues](https://github.com/synctune-music/yt2karaoke/issues) first. Discuss substantial changes here before opening a pull request.
   - type: textarea
     id: problem
     attributes:
@@ -30,4 +30,4 @@ body:
     attributes:
       label: Contribution
       options:
-        - label: I would like to work on this and have read [CONTRIBUTING.md](https://github.com/mbianchidev/yt2karaoke/blob/main/CONTRIBUTING.md).
+        - label: I would like to work on this and have read [CONTRIBUTING.md](https://github.com/synctune-music/yt2karaoke/blob/main/CONTRIBUTING.md).

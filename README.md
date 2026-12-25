@@ -4,11 +4,11 @@
 
 # yt2karaoke
 
-[![CI](https://github.com/mbianchidev/yt2karaoke/actions/workflows/ci.yml/badge.svg)](https://github.com/mbianchidev/yt2karaoke/actions/workflows/ci.yml)
+[![CI](https://github.com/synctune-music/yt2karaoke/actions/workflows/ci.yml/badge.svg)](https://github.com/synctune-music/yt2karaoke/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11 to 3.14](https://img.shields.io/badge/python-3.11--3.14-blue.svg)](docs/usage.md#setup)
 
-[Website](https://yt2karaoke.synctune.it) · [Documentation](docs/README.md) · [Report a bug](https://github.com/mbianchidev/yt2karaoke/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/mbianchidev/yt2karaoke/issues/new?template=feature_request.yml) · [Releases](https://github.com/mbianchidev/yt2karaoke/releases)
+[Website](https://yt2karaoke.synctune.it) · [Documentation](docs/README.md) · [Report a bug](https://github.com/synctune-music/yt2karaoke/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/synctune-music/yt2karaoke/issues/new?template=feature_request.yml) · [Releases](https://github.com/synctune-music/yt2karaoke/releases)
 
 ![The yt2karaoke studio playing a synthetic test song with the sung word highlighted in yellow, next to the vocal mix controls](docs/images/studio.webp)
 
@@ -40,7 +40,7 @@ Karaoke is better on the big screen: open the printed **On your TV** address in 
 Or install from a checkout. It requires **Python 3.11 to 3.14** (3.14 recommended), **ffmpeg/ffprobe** in `PATH`, and **Node.js 22+ or Deno 2.3+** for YouTube links.
 
 ```bash
-git clone https://github.com/mbianchidev/yt2karaoke.git
+git clone https://github.com/synctune-music/yt2karaoke.git
 cd yt2karaoke
 python3.14 -m venv .venv
 source .venv/bin/activate
@@ -50,7 +50,7 @@ yt2karaoke player --port 5000
 
 Open [localhost:5000](http://localhost:5000), paste a YouTube link or choose **Local file**, and select **Add to queue**. When the song shows **Ready**, press play. The first conversion downloads the AI models, so it needs internet access and takes longer.
 
-When a [GitHub Release](https://github.com/mbianchidev/yt2karaoke/releases) is published, macOS users can run its wheel without a checkout; see [installing from a release](docs/usage.md#from-github-releases-macos). Stuck? See [Troubleshooting](docs/troubleshooting.md).
+When a [GitHub Release](https://github.com/synctune-music/yt2karaoke/releases) is published, macOS users can run its wheel without a checkout; see [installing from a release](docs/usage.md#from-github-releases-macos). Stuck? See [Troubleshooting](docs/troubleshooting.md).
 
 Only process media and lyrics you own or are otherwise authorized to use. The MIT License covers this software, not third-party music.
 
@@ -66,7 +66,7 @@ Tradeoffs: separation and transcription are compute-heavy and can take minutes p
 ## How it works
 
 1. **Fetch**: yt-dlp downloads the YouTube audio, or you upload a local file.
-2. **Separate**: Demucs, or an optional [track2stem](https://github.com/mbianchidev/track2stem) service, splits full-strength vocals from the instrumental.
+2. **Separate**: Demucs, or an optional [track2stem](https://github.com/synctune-music/track2stem) service, splits full-strength vocals from the instrumental.
 3. **Transcribe**: Whisper finds word-level timestamps in the isolated vocals, unless you supply timed lyrics.
 4. **Render**: Pillow draws animated backgrounds and highlighted lyrics, and FFmpeg encodes an H.264/AAC MP4.
 5. **Perform**: the Flask + Socket.IO studio plays the instrumental video and mixes the saved vocal stem and your microphone live with Web Audio.

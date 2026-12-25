@@ -37,7 +37,7 @@ Example: `curl -fsSL https://yt2karaoke.synctune.it/install.sh | YT2KARAOKE_HOST
 
 ### From GitHub Releases (macOS)
 
-Download the `.whl` file from a published [GitHub Release](https://github.com/mbianchidev/yt2karaoke/releases). Run the following in the download directory, replacing `0.1.0` with the downloaded version:
+Download the `.whl` file from a published [GitHub Release](https://github.com/synctune-music/yt2karaoke/releases). Run the following in the download directory, replacing `0.1.0` with the downloaded version:
 
 ```bash
 brew install uv ffmpeg node
@@ -200,7 +200,7 @@ Outputs include `.mp4`, `_instrumental.wav`, full-strength `_vocals.wav`, `.lrc`
 
 ## track2stem
 
-The default separator runs Demucs locally. To use a running [track2stem](https://github.com/mbianchidev/track2stem) service instead:
+The default separator runs Demucs locally. To use a running [track2stem](https://github.com/synctune-music/track2stem) service instead:
 
 ```bash
 yt2karaoke player --track2stem-url http://localhost:8080

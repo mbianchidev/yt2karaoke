@@ -5,13 +5,13 @@
 | Version or branch | Receives security fixes |
 | --- | --- |
 | `main` | Yes |
-| Latest published [GitHub Release](https://github.com/mbianchidev/yt2karaoke/releases) | Yes, fixes ship in a newer release |
+| Latest published [GitHub Release](https://github.com/synctune-music/yt2karaoke/releases) | Yes, fixes ship in a newer release |
 | Older releases | No, upgrade to the latest release |
 
 ## Report a vulnerability privately
 
 Use GitHub's
-[private vulnerability reporting form](https://github.com/mbianchidev/yt2karaoke/security/advisories/new).
+[private vulnerability reporting form](https://github.com/synctune-music/yt2karaoke/security/advisories/new).
 Sign in to GitHub to submit a report. Do not publish vulnerability details in a
 public issue, pull request, or discussion.
 

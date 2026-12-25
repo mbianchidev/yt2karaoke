@@ -1,6 +1,6 @@
 """Audio stem separation — vocals + instrumental.
 
-Uses Demucs (the same AI model powering @mbianchidev/track2stem) directly as a
+Uses Demucs (the same AI model powering @synctune-music/track2stem) directly as a
 Python library.  An optional REST client is also provided so you can delegate
 processing to a running track2stem service when available.
 """
@@ -161,7 +161,7 @@ def _scale_audio(input_path: Path, output_path: Path, factor: float) -> None:
 
 
 class Track2StemClient:
-    """REST client for a running @mbianchidev/track2stem service.
+    """REST client for a running @synctune-music/track2stem service.
 
     Use this when you prefer to offload the heavy Demucs processing to the
     Docker-based track2stem service instead of running it in-process.
